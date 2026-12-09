@@ -1,0 +1,377 @@
+{
+  "services": [
+    {
+      "id": "srv-01",
+      "title": "Денна перетримка та няня",
+      "category": "boarding",
+      "petTypes": ["dog", "cat", "rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "доба",
+      "basePrice": 450,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.25,
+        "large": 1.5
+      },
+      "description": "Комфортне перебування улюбленця під наглядом спеціаліста з дотриманням режиму годування та вигулу."
+    },
+    {
+      "id": "srv-02",
+      "title": "Активний вигул",
+      "category": "walking",
+      "petTypes": ["dog"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "година",
+      "basePrice": 200,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.15,
+        "large": 1.35
+      },
+      "description": "Індивідуальна прогулянка на повідку з фотозвітом маршруту та миттям лап після повернення."
+    },
+    {
+      "id": "srv-03",
+      "title": "Профілактичний ветогляд",
+      "category": "vet",
+      "petTypes": ["dog", "cat", "rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "візит",
+      "basePrice": 500,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.1
+      },
+      "description": "Загальний огляд терапевта, термометрія, консультація щодо вакцинації та обробки від паразитів."
+    },
+    {
+      "id": "srv-bath-comb",
+      "title": "Купання та сушка та вичісування",
+      "category": "grooming",
+      "petTypes": ["dog", "cat", "rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "процедура",
+      "basePrice": 400,
+      "petTypePrices": {
+        "dog": 400,
+        "cat": 400,
+        "rodent": 200
+      },
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.0
+      },
+      "description": "Купання, сушка та вичісування: 200 грн для гризунів і птахів, 400 грн для котів і собак."
+    },
+    {
+      "id": "srv-haircut-comb",
+      "title": "Стрижки + вичісування",
+      "category": "grooming",
+      "petTypes": ["dog", "cat"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "процедура",
+      "basePrice": 1500,
+      "petTypePrices": {
+        "dog": 1500,
+        "cat": 1200
+      },
+      "sizeAddons": {
+        "small": 0,
+        "medium": 100,
+        "large": 150
+      },
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.0
+      },
+      "description": "Стрижка та вичісування (собака — 1500 грн, кіт — 1200 грн; доплата за розмір: середній +100 грн, великий +150 грн)."
+    },
+    {
+      "id": "srv-hygiene",
+      "title": "Гігієна",
+      "category": "grooming",
+      "petTypes": ["dog", "cat", "rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "процедура",
+      "basePrice": 400,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.0
+      },
+      "description": "Базова гігієнічна процедура для улюбленця."
+    },
+    {
+      "id": "srv-beak-plumage",
+      "title": "Догляд за дзьобом і оперенням",
+      "category": "grooming",
+      "petTypes": ["rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "процедура",
+      "basePrice": 400,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.0
+      },
+      "description": "Акуратний догляд за дзьобом та станом оперення птахів."
+    },
+    {
+      "id": "srv-wing-trim",
+      "title": "Підрізання махових пер",
+      "category": "grooming",
+      "petTypes": ["rodent"],
+      "petSizes": ["small", "medium", "large"],
+      "unit": "процедура",
+      "basePrice": 300,
+      "sizeMultipliers": {
+        "small": 1.0,
+        "medium": 1.0,
+        "large": 1.0
+      },
+      "description": "Безпечне корекційне підрізання махових пер із урахуванням анатомії птаха."
+    }
+  ],
+  "extraOptions": [
+    {
+      "id": "opt-teeth",
+      "name": "Догляд за зубами та ротовою порожниною",
+      "price": 300
+    },
+    {
+      "id": "opt-spa-skin",
+      "name": "Спа та відновлення шкіри/шерсті",
+      "price": 600
+    },
+    {
+      "id": "opt-express-comfort",
+      "name": "Експрес-послуги та комфорт",
+      "price": 2500,
+      "sizeAddons": {
+        "small": 0,
+        "medium": 250,
+        "large": 250
+      }
+    },
+    {
+      "id": "opt-cosmetic-holiday",
+      "name": "Косметичні та святкові опції",
+      "price": 1800
+    },
+    {
+      "id": "opt-goods-service",
+      "name": "Супутні товари та сервіс",
+      "price": 700
+    },
+    {
+      "id": "opt-coat-care",
+      "name": "Догляд за шерстю",
+      "price": 900
+    },
+    {
+      "id": "opt-paws-care",
+      "name": "Догляд за лапами",
+      "price": 900
+    }
+  ],
+  "places": [
+    {
+      "id": "plc-univet",
+      "name": "UNIVET",
+      "type": "vet_clinic",
+      "typeLabel": "Ветклініка",
+      "address": "вул. Персенківка, 6",
+      "hours": "Пн–Пт 10:00–18:00",
+      "is24h": false,
+      "rating": 4.8,
+      "reviewsCount": 138,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "063 342 5553",
+      "lat": 49.8068,
+      "lng": 24.0279
+    },
+    {
+      "id": "plc-ultravet",
+      "name": "Ветеринарна клініка \"UltraVet\"",
+      "type": "vet_clinic",
+      "typeLabel": "Ветклініка",
+      "address": "вул. Околична, 10",
+      "hours": "Пн–Сб 10:00–18:00",
+      "is24h": false,
+      "rating": 4.6,
+      "reviewsCount": 248,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "063 679 8977",
+      "lat": 49.8114,
+      "lng": 24.0315
+    },
+    {
+      "id": "plc-pride",
+      "name": "Прайд Ветеринарна клініка",
+      "type": "vet_clinic",
+      "typeLabel": "Ветклініка",
+      "address": "вул. Володимира Великого, 22",
+      "hours": "Пн–Пт 09:00–20:00, Сб 09:00–18:00, Нд 10:00–13:00",
+      "is24h": false,
+      "rating": 4.2,
+      "reviewsCount": 359,
+      "supportedPets": ["dog", "cat"],
+      "phone": "098 110 0118",
+      "lat": 49.8147,
+      "lng": 24.0002
+    },
+    {
+      "id": "plc-upa",
+      "name": "Ветеринарна клініка",
+      "type": "vet_clinic",
+      "typeLabel": "Ветклініка",
+      "address": "вул. Героїв УПА, 51 А",
+      "hours": "Пн–Сб 09:00–18:00, Нд 09:00–16:00",
+      "is24h": false,
+      "rating": 4.2,
+      "reviewsCount": 163,
+      "supportedPets": ["dog", "cat"],
+      "phone": "097 131 7435",
+      "lat": 49.8308,
+      "lng": 24.0006
+    },
+    {
+      "id": "plc-moisei",
+      "name": "Ветеринарна клініка лікаря Мойсея",
+      "type": "vet_clinic",
+      "typeLabel": "Ветклініка",
+      "address": "вул. Княгині Ольги, 98б",
+      "hours": "Пн–Пт 09:00–20:00, Сб 10:00–20:00, Нд 10:00–17:00",
+      "is24h": false,
+      "rating": 4.0,
+      "reviewsCount": 7,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "097 978 9798",
+      "lat": 49.8051,
+      "lng": 24.0085
+    },
+    {
+      "id": "plc-justzoo",
+      "name": "Ветеринарна аптека - Just Zoo",
+      "type": "vet_pharmacy",
+      "typeLabel": "Ветаптека та ветмаркет",
+      "address": "вул. Городоцька, 175",
+      "hours": "Пн–Пт 10:00–19:00, Сб 10:00–15:00",
+      "is24h": false,
+      "rating": 4.7,
+      "reviewsCount": 33,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "067 673 0380",
+      "lat": 49.8354,
+      "lng": 23.9961
+    },
+    {
+      "id": "plc-vetmarket-112",
+      "name": "ВЕТМАРКЕТ магазин зоотоварів та ветеринарних препаратів",
+      "type": "vet_pharmacy",
+      "typeLabel": "Ветаптека та ветмаркет",
+      "address": "вул. Наукова, 112",
+      "hours": "Пн–Нд 09:00–20:00",
+      "is24h": false,
+      "rating": 4.4,
+      "reviewsCount": 92,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "068 743 1530",
+      "lat": 49.8012,
+      "lng": 23.9818
+    },
+    {
+      "id": "plc-vetapteka-51",
+      "name": "Ветеринарна аптека",
+      "type": "vet_pharmacy",
+      "typeLabel": "Ветаптека та ветмаркет",
+      "address": "вул. Володимира Великого, 51",
+      "hours": "Пн–Пт 09:00–19:00, Сб 10:00–15:00",
+      "is24h": false,
+      "rating": 4.4,
+      "reviewsCount": 48,
+      "supportedPets": ["dog", "cat"],
+      "phone": "0322 341 686",
+      "lat": 49.8112,
+      "lng": 23.9951
+    },
+    {
+      "id": "plc-vetmarket-133",
+      "name": "Ветмаркет магазин зоотоварів та ветеринарних препаратів",
+      "type": "vet_pharmacy",
+      "typeLabel": "Ветаптека та ветмаркет",
+      "address": "вул. Городоцька, 133",
+      "hours": "Пн–Нд 08:00–20:00",
+      "is24h": false,
+      "rating": 4.1,
+      "reviewsCount": 42,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "068 695 0517",
+      "lat": 49.8398,
+      "lng": 24.0038
+    },
+    {
+      "id": "plc-zooresort",
+      "name": "Зооготель Zoo Resort преміум перетримка 24/7",
+      "type": "pet_hotel",
+      "typeLabel": "Готель та перетримка для тварин",
+      "address": "вул. Кульпарківська, 93/3",
+      "hours": "Цілодобово",
+      "is24h": true,
+      "rating": 4.9,
+      "reviewsCount": 55,
+      "supportedPets": ["dog", "cat"],
+      "phone": "093 451 5551",
+      "lat": 49.8165,
+      "lng": 23.9874
+    },
+    {
+      "id": "plc-animalias",
+      "name": "Animalias-зооготель домашнього типу",
+      "type": "pet_hotel",
+      "typeLabel": "Готель та перетримка для тварин",
+      "address": "вул. Гоголя, 11",
+      "hours": "Цілодобово",
+      "is24h": true,
+      "rating": 4.3,
+      "reviewsCount": 16,
+      "supportedPets": ["dog", "cat", "rodent"],
+      "phone": "073 204 5084",
+      "lat": 49.8458,
+      "lng": 24.0226
+    },
+    {
+      "id": "plc-lucky",
+      "name": "Зооготель \"Lucky Zoohotel\"",
+      "type": "pet_hotel",
+      "typeLabel": "Готель та перетримка для тварин",
+      "address": "вул. Стрийська, 202",
+      "hours": "Цілодобово",
+      "is24h": true,
+      "rating": 4.2,
+      "reviewsCount": 137,
+      "supportedPets": ["dog", "cat"],
+      "phone": "098 318 3742",
+      "lat": 49.7976,
+      "lng": 24.0318
+    },
+    {
+      "id": "plc-groom-style",
+      "name": "Зоосалон «Пухнастий Стиль»",
+      "type": "grooming_salon",
+      "typeLabel": "Грумінг-салон",
+      "address": "вул. Кульпарківська, 118",
+      "hours": "09:00 – 20:00",
+      "is24h": false,
+      "rating": 4.8,
+      "reviewsCount": 84,
+      "supportedPets": ["dog", "cat"],
+      "phone": "+38 (063) 987-65-43",
+      "lat": 49.8142,
+      "lng": 23.9821
+    }
+  ]
+}

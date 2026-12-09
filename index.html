@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лапки поруч — інформаційна платформа для підбору послуг догляду за домашніми улюбленцями, розрахунку вартості та пошуку перевірених ветклінік.">
+  <title>Лапки поруч — сервіс догляду за домашніми улюбленцями</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="Лапки поруч — на головну">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0D9488"/>
+          <circle cx="11" cy="11" r="2.2" fill="#FFFFFF"/>
+          <circle cx="21" cy="11" r="2.2" fill="#FFFFFF"/>
+          <circle cx="8.5" cy="16.5" r="2" fill="#FFFFFF"/>
+          <circle cx="23.5" cy="16.5" r="2" fill="#FFFFFF"/>
+          <path d="M16 14.5C12.8 14.5 10.5 17.2 10.5 20.2C10.5 22.3 12.1 23.5 14 23.5C14.8 23.5 15.4 23.1 16 23.1C16.6 23.1 17.2 23.5 18 23.5C19.9 23.5 21.5 22.3 21.5 20.2C21.5 17.2 19.2 14.5 16 14.5Z" fill="#FFFFFF"/>
+        </svg>
+        <span>Лапки поруч</span>
+      </a>
+
+      <button type="button" class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="#services-finder" class="nav__link">Підбір послуг</a></li>
+          <li><a href="#calculator" class="nav__link">Калькулятор</a></li>
+          <li><a href="#catalog" class="nav__link">Каталог закладів</a></li>
+          <li><a href="#how-it-works" class="nav__link">Як це працює</a></li>
+        </ul>
+        <button type="button" class="btn btn--primary" id="header-book-btn">Залишити заявку</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero-секція -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="badge badge--24h">Турбота поруч 24/7</span>
+          <h1>Турбота про улюбленця без зайвого стресу — усі послуги в одному місці</h1>
+          <p class="hero__subtitle">Підберіть перевірену ветклініку, грумінг або надійну няню за параметрами вашої тварини та миттєво розрахуйте вартість догляду.</p>
+          <div class="hero__actions">
+            <a href="#services-finder" class="btn btn--primary">Підібрати послугу</a>
+            <a href="#calculator" class="btn btn--secondary">Розрахувати вартість</a>
+          </div>
+        </div>
+        <div class="hero__media">
+        <img
+            src="https://i.ibb.co/ShKdgBj/hero-pets.jpg"
+            alt="Догляд за собакою та котом у сервісі Лапки поруч"
+            width="480"
+            height="340"
+            loading="eager"
+            class="hero__img"
+        >
+        </div>
+      </div>
+    </section>
+
+    <!-- Повідомлення про помилку завантаження даних -->
+    <div class="container">
+      <div id="global-error" class="alert alert--error hidden" role="alert">
+        <span id="global-error-text">Не вдалося завантажити дані. Перевірте підключення або оновіть сторінку.</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="retry-fetch-btn">Спробувати ще раз</button>
+      </div>
+    </div>
+
+    <!-- 1. Інтерактивний підбір послуг -->
+    <section id="services-finder" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Інтерактивний підбір послуг</h2>
+          <p>Вкажіть параметри улюбленця, щоб побачити доступні послуги та базові тарифи.</p>
+        </div>
+
+        <form class="filters-bar" id="services-filter-form" aria-label="Фільтр послуг">
+          <div class="form-group">
+            <label for="filter-pet-type">Хто ваш улюбленець?</label>
+            <select id="filter-pet-type" class="select">
+              <option value="all">Усі тварини</option>
+              <option value="dog">Собака</option>
+              <option value="cat">Кіт</option>
+              <option value="rodent">Гризуни та птахи</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-pet-size">Розмір тварини</label>
+            <select id="filter-pet-size" class="select">
+              <option value="all">Усі розміри</option>
+              <option value="small">Малий (до 5 кг)</option>
+              <option value="medium">Середній (5–20 кг)</option>
+              <option value="large">Великий (понад 20 кг)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--secondary" id="reset-services-btn">Скинути фільтри</button>
+        </form>
+
+        <div id="services-grid" class="cards-grid" aria-live="polite"></div>
+
+        <div id="services-empty" class="empty-state hidden">
+          <p>За обраними параметрами послуг не знайдено. Спробуйте скинути фільтри або зверніться за індивідуальною консультацією.</p>
+          <button type="button" class="btn btn--primary" id="empty-consult-btn">Замовити консультацію</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Калькулятор вартості догляду -->
+    <section id="calculator" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Калькулятор вартості догляду</h2>
+          <p>Оберіть послугу, розмір тварини та додаткові опції для миттєвого розрахунку.</p>
+        </div>
+
+        <div class="calc-layout">
+          <form id="calc-form" class="card calc-form" novalidate>
+            <div class="form-group">
+              <label for="calc-service">Послуга</label>
+              <select id="calc-service" class="select"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calc-pet-type">Вид тварини</label>
+                <select id="calc-pet-type" class="select">
+                  <option value="dog">Собака</option>
+                  <option value="cat">Кіт</option>
+                  <option value="rodent">Гризуни та птахи</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-pet-size">Розмір тварини</label>
+                <select id="calc-pet-size" class="select">
+                  <option value="small">Малий (до 5 кг)</option>
+                  <option value="medium">Середній (5–20 кг)</option>
+                  <option value="large">Великий (понад 20 кг)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calc-pets-count">Кількість тварин</label>
+                <input type="number" id="calc-pets-count" class="input" value="1" min="1" max="20" step="1" inputmode="numeric" required>
+                <small class="form-hint">Вкажіть кількість тварин — ціле число від 1 до 20.</small>
+                <span class="field-error" id="calc-pets-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-quantity" id="calc-quantity-label">Кількість одиниць (доба)</label>
+                <input type="number" id="calc-quantity" class="input" value="1" min="1" max="30" step="1" inputmode="numeric" required>
+                <small class="form-hint" id="calc-quantity-hint">Вкажіть кількість одиниць (доба) — ціле число від 1 до 30.</small>
+                <span class="field-error" id="calc-quantity-error" role="alert"></span>
+              </div>
+            </div>
+
+            <fieldset class="extras-fieldset">
+              <legend>Додаткові опції (разово до замовлення)</legend>
+              <div id="calc-extras-list" class="extras-list"></div>
+            </fieldset>
+
+            <div id="calc-compat-warning" class="alert alert--error hidden" role="alert"></div>
+          </form>
+
+          <aside class="card calc-summary" aria-live="polite">
+            <h3>Деталізація розрахунку</h3>
+            <ul class="summary-list">
+              <li><span>Послуга:</span> <strong id="sum-service-name">—</strong></li>
+              <li><span>Базовий розрахунок за одиниці:</span> <span id="sum-base-calc">0 грн</span></li>
+              <li><span>Коефіцієнт розміру:</span> <span id="sum-multiplier">×1.0</span></li>
+              <li><span>Кількість тварин:</span> <span id="sum-pets-count">1</span></li>
+              <li><span>Кількість одиниць:</span> <span id="sum-quantity">1</span></li>
+              <li><span>Додаткові опції (разово):</span> <span id="sum-extras">+0 грн</span></li>
+            </ul>
+            <div class="summary-total">
+              <span>Підсумкова сума:</span>
+              <strong id="sum-total">0 грн</strong>
+            </div>
+            <button type="button" class="btn btn--primary btn--full" id="calc-book-btn">Зафіксувати розрахунок і записатися</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Каталог ветклінік і зоосервісів -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Перевірені ветклініки та зоосервіси</h2>
+          <p>Знайдіть найближчий заклад за категорією, адресою, цілодобовим графіком або міткою на карті.</p>
+        </div>
+
+        <div class="filters-bar filters-bar--catalog">
+          <div class="form-group">
+            <label for="catalog-type">Категорія закладу</label>
+            <select id="catalog-type" class="select">
+              <option value="all">Усі заклади</option>
+              <option value="vet_clinic">Ветклініки</option>
+              <option value="vet_pharmacy">Ветаптеки та ветмаркети</option>
+              <option value="pet_hotel">Готелі та перетримка для тварин</option>
+              <option value="grooming_salon">Грумінг-салони</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group--grow">
+            <label for="catalog-search">Пошук</label>
+            <input type="search" id="catalog-search" class="input" placeholder="Пошук за назвою або вулицею...">
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="catalog-24h">
+            <span>Працює 24/7</span>
+          </label>
+        </div>
+
+        <div id="places-grid" class="cards-grid" aria-live="polite"></div>
+
+        <div id="places-empty" class="empty-state hidden">
+          <p>Закладів за вашим запитом не знайдено. Спробуйте змінити критерії пошуку.</p>
+        </div>
+
+        <div id="places-map" class="places-map" aria-label="Карта ветеринарних клінік, ветаптек і готелів для тварин у Львові"></div>
+      </div>
+    </section>
+
+    <!-- 4. Як це працює -->
+    <section id="how-it-works" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Як це працює</h2>
+          <p>Чотири прості кроки від вибору послуги до спокійного догляду за улюбленцем.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="card step-card">
+            <span class="step-num">1</span>
+            <h3>Оберіть параметри улюбленця</h3>
+            <p>Вкажіть вид і розмір тварини у блоці підбору, щоб одразу побачити релевантні послуги та клініки.</p>
+          </li>
+          <li class="card step-card">
+            <span class="step-num">2</span>
+            <h3>Розрахуйте орієнтовну вартість</h3>
+            <p>У калькуляторі виберіть потрібну послугу, тривалість і додаткові опції та перевірте підсумкову суму.</p>
+          </li>
+          <li class="card step-card">
+            <span class="step-num">3</span>
+            <h3>Порівняйте заклади та залиште заявку</h3>
+            <p>Перегляньте рейтинг, графік роботи та контакти обраного сервісу чи клініки і надішліть запит у кілька кліків.</p>
+          </li>
+          <li class="card step-card">
+            <span class="step-num">4</span>
+            <h3>Підтвердження та спокійний догляд</h3>
+            <p>Адміністратор уточнює деталі та графік, а ви отримуєте зрозумілий план догляду за улюбленцем.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong class="footer__brand">Лапки поруч</strong>
+        <p>Навчальний вебпроєкт (MVP) інформаційної платформи пошуку послуг догляду за домашніми тваринами.</p>
+      </div>
+
+      <div>
+        <strong class="footer__title">Навігація</strong>
+        <ul class="footer__links">
+          <li><a href="#services-finder">Підбір послуг</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
+          <li><a href="#catalog">Каталог закладів</a></li>
+          <li><a href="#how-it-works">Як це працює</a></li>
+        </ul>
+      </div>
+
+      <div class="emergency-box">
+        <strong class="footer__title">Екстрена пам'ятка для власників тварин</strong>
+        <p>У разі гострого отруєння, травми, теплового удару або раптової апатії у тварини не чекайте на плановий запис — зверніться до найближчої клініки з позначкою «Працює 24/7» або зателефонуйте черговому ветеринарному лікарю. Підготуйте паспорт тварини (за наявності), список прийнятих ліків та зафіксуйте час появи симптомів.</p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 «Лапки поруч». Усі права захищено.</p>
+    </div>
+  </footer>
+
+  <!-- Модальне вікно заявки -->
+  <div class="modal-backdrop hidden" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modal-title">Оформлення заявки на догляд</h3>
+        <button type="button" class="modal__close" id="modal-close-btn" aria-label="Закрити вікно">&times;</button>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <div class="form-group">
+          <label for="booking-name">Ваше ім’я *</label>
+          <input type="text" id="booking-name" class="input" placeholder="Наприклад, Вікторія" required>
+          <span class="field-error" id="booking-name-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-phone">Номер телефону *</label>
+          <input type="tel" id="booking-phone" class="input" placeholder="+38 (067) 123-45-67" required>
+          <span class="field-error" id="booking-phone-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-details">Деталі запиту</label>
+          <textarea id="booking-details" class="input textarea" rows="3" placeholder="Опишіть породу, вік або побажання..."></textarea>
+        </div>
+
+        <div id="booking-success" class="alert alert--success hidden" role="status"></div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--secondary" id="modal-cancel-btn">Скасувати</button>
+          <button type="submit" class="btn btn--primary" id="booking-submit-btn">Надіслати заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
